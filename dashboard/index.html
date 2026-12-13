@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols ranked by implied launch value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="mark" aria-hidden="true"><span></span></div>
+    <div>
+      <h1>Token Launch Radar</h1>
+      <p class="sub">Protocols that record no token yet, priced as if the launch happened today</p>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<section class="model" aria-label="How the implied value is built">
+  <div class="formula">
+    <strong>Implied value</strong>
+    <span>= TVL</span><span class="op">x</span><span>category multiple</span><span class="op">x</span><span>momentum (7d)</span><span class="op">x</span><span>age</span><span class="op">x</span><span>chain breadth</span>
+  </div>
+  <p id="model-note"></p>
+</section>
+
+<section class="controls" aria-label="Filter and sort the board">
+  <label class="search">Search
+    <input id="q" type="search" placeholder="name, slug, chain..." autocomplete="off">
+  </label>
+  <label>Category
+    <select id="category"><option value="">All categories</option></select>
+  </label>
+  <label>Chain
+    <select id="chain"><option value="">All chains</option></select>
+  </label>
+  <label>Min TVL
+    <select id="mintvl">
+      <option value="0">Any size</option>
+      <option value="25000000">$25M+</option>
+      <option value="50000000">$50M+ (watchlist floor)</option>
+      <option value="100000000">$100M+</option>
+      <option value="500000000">$500M+</option>
+    </select>
+  </label>
+  <label>Sort by
+    <select id="sort">
+      <option value="rank">Implied value (rank)</option>
+      <option value="tvl">TVL</option>
+      <option value="change">7d momentum</option>
+      <option value="confidence">Confidence</option>
+      <option value="multiple">Category multiple</option>
+    </select>
+  </label>
+  <label class="toggle">
+    <input id="watchonly" type="checkbox">
+    <span>Watchlist only</span>
+  </label>
+  <div class="count" id="count" role="status"></div>
+</section>
+
+<main class="layout">
+  <section class="board" aria-label="Ranked board">
+    <table>
+      <thead>
+        <tr>
+          <th class="num">#</th><th>Protocol</th><th>Category</th>
+          <th class="num">TVL</th><th class="num">7d</th>
+          <th class="num">Implied value</th><th class="num">x TVL</th>
+          <th>Confidence</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="empty" id="empty" hidden>No protocol matches those filters. Loosen the search or clear the category.</p>
+  </section>
+
+  <aside class="detail" id="detail" aria-label="Protocol detail">
+    <div class="detail-empty">
+      <h2>Pick a protocol</h2>
+      <p>Every row opens a detail view: the price build-up factor by factor, the traded peers behind its multiple, and a concrete farm plan with sizing, cadence, cost and an exit rule.</p>
+      <p class="hint">Rows marked <span class="badge">watchlist</span> are the house list: $50M+ TVL, no token recorded, not a wrapped or staked product. The board extends below that floor, because the floor is where the reading starts, not where it stops.</p>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  <p id="foot"></p>
+  <p>Implied value is this radar's own claim, not a prediction that a token will launch. A protocol here records no token in the snapshot; its record may lag reality. Farming steps are a starting plan, not financial advice: size for endurance, keep one wallet, and respect the exit rule.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
